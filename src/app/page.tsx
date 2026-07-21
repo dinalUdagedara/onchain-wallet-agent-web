@@ -42,11 +42,11 @@ export default function Home() {
         <AddressForm onSubmit={handleLoadWallet} disabled={loading} />
 
         {address && (
-          <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-2 lg:h-[600px]">
-            <div className="flex flex-col rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 lg:h-full">
+          <div className="flex flex-col gap-6 lg:h-[600px] lg:flex-row">
+            <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
               <ChatPanel key={address} address={address} />
             </div>
-            <div className="flex flex-col rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950 lg:h-full">
+            <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
               <ActivityTimeline activity={activity} loading={loading} error={error} />
             </div>
           </div>

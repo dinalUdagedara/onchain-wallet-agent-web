@@ -6,6 +6,15 @@ type Props = {
   error: string | null;
 };
 
+function formatBalance(value: number): string {
+  if (Math.abs(value) >= 1_000_000) {
+    return new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 2 }).format(
+      value
+    );
+  }
+  return value.toLocaleString(undefined, { maximumFractionDigits: 4 });
+}
+
 function formatTimestamp(timestamp: string | null): string {
   if (!timestamp) return "unknown time";
   return new Date(timestamp).toLocaleString(undefined, {
@@ -21,7 +30,7 @@ function describeTransfer(transfer: TokenTransfer, walletAddress: string): strin
   if (transfer.category === "erc721" || transfer.category === "erc1155") {
     return `${direction} NFT ${asset}${transfer.token_id ? ` #${transfer.token_id}` : ""}`;
   }
-  const value = transfer.value !== null ? transfer.value.toLocaleString(undefined, { maximumFractionDigits: 6 }) : "?";
+  const value = transfer.value !== null ? formatBalance(transfer.value) : "?";
   return `${direction} ${value} ${asset}`;
 }
 
@@ -60,16 +69,16 @@ export default function ActivityTimeline({ activity, loading, error }: Props) {
           {topHoldings.map((holding, i) => (
             <li
               key={holding.contract_address ?? `native-${i}`}
-              className="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
+              className="max-w-[220px] truncate rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
+              title={`${holding.balance} ${holding.is_native ? "ETH" : holding.symbol || ""}`}
             >
-              {holding.is_native ? "ETH" : holding.symbol || "—"}:{" "}
-              {holding.balance.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+              {holding.is_native ? "ETH" : holding.symbol || "—"}: {formatBalance(holding.balance)}
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="flex-1">
+      <div className="min-h-0 flex-1">
         <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
           Recent activity
         </h2>

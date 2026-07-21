@@ -42,8 +42,8 @@ export default function ChatPanel({ address }: Props) {
   }
 
   return (
-    <div className="flex h-full flex-col gap-3">
-      <div className="flex-1 overflow-y-auto rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-start justify-center gap-2">
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
